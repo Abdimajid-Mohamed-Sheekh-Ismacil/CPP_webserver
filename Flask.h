@@ -13,6 +13,7 @@ public:
     Flask();
     Flask(std::string ip,unsigned int port);
     int Accept();
+    void redirect(const std::string &url);
     bool isRunning = false;
     ~Flask();
 

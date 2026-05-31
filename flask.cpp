@@ -84,13 +84,19 @@ bool Flask::start()
 int Flask::Accept()
 {
     //
-    std::cout << "SERVER STARTED.....\n";
     socklen_t size = sizeof(client);
-
     clientfd = accept(serverfd,(struct sockaddr *)&client,&size);
     return clientfd;
 }
 
+
+void Flask::redirect(const std::string &url)
+{
+    std::string res = "HTTP/1.1 302 Found\r\n";
+    res += "Location: " + url + "\r\n";
+    res += "\r\n\r\n";
+    write(clientfd, res.c_str(), res.size());
+}
 
 // destructor
 Flask::~Flask()
@@ -100,4 +106,6 @@ Flask::~Flask()
     std::cout << "SERVER CLOSED" << std::endl;
     isRunning = false;
 }
+
+
 
