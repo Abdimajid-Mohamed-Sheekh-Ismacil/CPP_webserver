@@ -1,4 +1,5 @@
 #include "Flask.h"
+#include <asm-generic/socket.h>
 #include <iostream>
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -67,7 +68,9 @@ bool Flask::start()
         return false;
         //
     }
-
+    int value = 1; 
+    setsockopt(serverfd,SOL_SOCKET,SO_REUSEADDR,&value,sizeof(value));
+    
     CreateSereverStruct();
 
     if(!bindSocket())
@@ -78,6 +81,7 @@ bool Flask::start()
     Startlistening();
 
     isRunning = true;
+    std::cout <<"SERVER STARTED..." << std::endl;
     return true;
 }
 
@@ -103,9 +107,10 @@ Flask::~Flask()
 {
     close(clientfd);
     close(serverfd);
-    std::cout << "SERVER CLOSED" << std::endl;
+    std::cout << "SERVER CLOSED...." << std::endl;
     isRunning = false;
 }
+
 
 
 
