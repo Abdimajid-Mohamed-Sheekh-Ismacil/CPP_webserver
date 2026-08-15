@@ -22,7 +22,7 @@ private:
     std::string RowRequest;
     void parse();   
     void parseArgs();
-    void parseForm();
+    void parseForm();    
 
 };
 

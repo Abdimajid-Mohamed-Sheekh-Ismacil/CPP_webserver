@@ -14,6 +14,8 @@ void Request::parse()
     ss >> method;
     ss >> path; 
     ss >> HttpVersion;
+
+    std::cout << method << " " << path << " " << HttpVersion << std::endl;
 }
 
 void Request::parseArgs()

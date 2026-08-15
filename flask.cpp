@@ -67,24 +67,23 @@ bool Flask::start()
         return false;
         //
     }
-
+    int value = 1; 
+    setsockopt(serverfd,SOL_SOCKET,SO_REUSEADDR,&value,sizeof(value));
     CreateSereverStruct();
-
     if(!bindSocket())
     {
         return false;
     }
-
     Startlistening();
 
     isRunning = true;
+    std::cout << "SERVER STARTED.....\n";
     return true;
 }
 
 int Flask::Accept()
 {
     //
-    std::cout << "SERVER STARTED.....\n";
     socklen_t size = sizeof(client);
 
     clientfd = accept(serverfd,(struct sockaddr *)&client,&size);
