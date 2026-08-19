@@ -45,7 +45,6 @@ std::string renderTemplate(std::string filename,int status_code)
 
     }
     else {
-        std::cout << "File not open" << std::endl;
         body = "<h1>Not Found</h1>";
         status_code = 404;
     }
@@ -63,7 +62,7 @@ std::string renderTemplate(std::string filename,int status_code)
 
     httpResponse += headers + body;
     //return httpresponse
-
+    std::cout << status_code << " -" << std::endl;
     return httpResponse;
 }
 

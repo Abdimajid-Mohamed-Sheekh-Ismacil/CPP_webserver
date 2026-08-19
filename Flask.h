@@ -14,6 +14,7 @@ public:
     Flask(std::string ip,unsigned int port);
     int Accept();
     bool isRunning = false;
+    std::string clientip = "";
     ~Flask();
 
 

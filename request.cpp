@@ -3,9 +3,11 @@
 #include <string>
 #include <iostream>
 #include <sstream>
+#include <ctime>
 
 
 //private methods
+
 
 void Request::parse()
 {
@@ -15,7 +17,16 @@ void Request::parse()
     ss >> path; 
     ss >> HttpVersion;
 
-    std::cout << method << " " << path << " " << HttpVersion << std::endl;
+    std::time_t now = time(0);
+    std::tm *t = localtime(&now);
+
+    char buffer[1024];
+
+    std::strftime(buffer,sizeof(buffer),"[%d/%B/%Y %H:%M:%S]",t);
+    
+
+
+    std::cout << buffer << " "<< "\"" << method << " " << path << " " << HttpVersion << "\""  <<" ";
 }
 
 void Request::parseArgs()
@@ -42,9 +53,6 @@ void Request::parseArgs()
             }
             args[key] = value;
         }
-    }
-    else {
-        std::cout << "no args\n";
     }
 }
 
@@ -77,8 +85,9 @@ void Request::parseForm()
 
 
 //constructor
-Request::Request(const std::string &RowRequest) : RowRequest(RowRequest)
+Request::Request(const std::string &RowRequest,std::string &clientip) : RowRequest(RowRequest),clientip(clientip)
 {
+    std::cout << clientip <<" - - " ;
     parse();
 
     if (method == "GET")

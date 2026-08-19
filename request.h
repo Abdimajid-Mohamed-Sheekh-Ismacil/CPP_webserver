@@ -16,10 +16,11 @@ public:
     std::map<std::string , std::string> args;
     std::map<std::string, std::string > form;
 
-    Request(const std::string &RowRequest);
+    Request(const std::string &RowRequest,std::string &clientip);
 
 private:
     std::string RowRequest;
+    std::string clientip;
     void parse();   
     void parseArgs();
     void parseForm();    

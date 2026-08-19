@@ -87,6 +87,8 @@ int Flask::Accept()
     socklen_t size = sizeof(client);
 
     clientfd = accept(serverfd,(struct sockaddr *)&client,&size);
+    clientip = inet_ntoa(client.sin_addr );
+
     return clientfd;
 }
 
